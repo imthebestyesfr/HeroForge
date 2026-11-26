@@ -1,0 +1,17 @@
+name: Build HeroForge
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - run: unzip -o HeroForge-Plugin-Source*.zip
+      - run: mvn -B -f HeroForge/pom.xml package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HeroForge-plugin
+          path: HeroForge/target/HeroForge-*.jar
